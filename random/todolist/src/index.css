@@ -1,0 +1,138 @@
+/* --- RESET BÁSICO E BOX-SIZING --- */
+/* É uma boa prática começar com isso. Garante que padding e border 
+   sejam incluídos na largura/altura total do elemento, evitando estouros. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+}
+
+body {
+  background-image: url('/lightblue.jpeg');  
+  background-attachment: fixed;    /* A imagem de fundo não rola com a página */
+  padding: 20px;                   /* Adiciona um espaço nas bordas da tela para o conteúdo não colar nas laterais */
+}
+
+.to-do-list {
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  margin:  auto;
+  width: fit-content;                 
+  max-width: 800px;           
+  background: #f0f4f8;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-family: "Neuton", serif;
+  font-size: 3.5rem;
+  color: black;
+  margin-bottom: 20px;
+}
+
+button {
+  font-size: 1.6rem;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-button {
+  background:#7ec8e3;
+  color: white;
+}
+.add-button:hover {
+  background:#72b2c9;
+}
+.delete-button, .move-button, .edit-button {
+  width: 40px;
+  height: 40px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  padding: 0;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  flex-shrink: 0; /* Garante que os botões não encolham */
+}
+.delete-button:hover, .move-button:hover, .edit-button:hover {
+  transform: scale(1.1);
+}
+
+.delete-button {
+  background-color: #f99292;
+  color: white;
+}
+.delete-button:hover {
+  background-color: #f08787;
+}
+.edit-button {
+  background-color: #c9a0dc;
+  color: white;
+}
+.edit-button:hover {
+  background-color: #b48cd0;
+}
+
+.move-button {
+  background-color: #d4e4f7;
+  color: #333;
+}
+.move-button:hover {
+  background-color: #bdd3f0;
+}
+
+input[type="text"] {
+  font-size: 1.4rem;
+  padding: 10px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+input[type="text"]:focus {
+  border-color: #4a7cf0;
+  box-shadow: 0 0 5px rgba(74, 124, 240, 0.3);
+}
+ 
+ol {
+  margin-top: 20px; 
+  list-style: none; 
+}
+
+li {
+  font-size: 1.5rem;
+  padding: 15px;
+  background: white;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+  flex-wrap: wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.text {
+  flex: 1;
+  text-align: left;  
+  min-width: 0;     /* Permite que o elemento flex encolha e quebre o texto longo corretamente */
+}
+
+.neuton-bold {
+  font-family: "Neuton", serif;
+  font-weight: 700;
+  font-style: normal;
+}
