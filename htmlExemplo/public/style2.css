@@ -1,0 +1,162 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #0056b3;
+    margin-bottom: 25px;
+}
+
+#mensagem {
+    background-color: #e2eafc;
+    color: #004085;
+    border: 1px solid #b8daff;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#formBolao {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* Espaçamento entre os elementos do formulário */
+    text-align: left;
+}
+
+#formBolao label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block; /* Para que cada label ocupe sua própria linha */
+    color: #555;
+}
+
+#formBolao input[type="text"] {
+    width: calc(100% - 22px); /* Ajusta a largura para considerar o padding e border */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box; /* Garante que padding e border não aumentem a largura total */
+}
+
+#formBolao input[type="text"]:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+#formBolao .input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#formBolao .input-group input {
+    flex-grow: 1; /* Faz o input ocupar o espaço restante */
+}
+
+#formBolao button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    align-self: flex-start; /* Alinha o botão à esquerda dentro do formulário flex */
+}
+
+#formBolao button:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+/* Estilo para o grupo de bandeiras */
+#formBolao p:has(img) { /* Seleciona o parágrafo que contém as imagens */
+    display: flex;
+    flex-wrap: wrap; /* Permite que as bandeiras quebrem a linha */
+    gap: 10px; /* Espaçamento entre as bandeiras */
+    justify-content: center; /* Centraliza as bandeiras */
+    align-items: center;
+    padding: 10px 0;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #fafafa;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+
+#formBolao img {
+    border: 1px solid #ddd;
+    border-radius: 50%; /* Transforma a imagem em um círculo, se for quadrada */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: grab;
+}
+
+#formBolao img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Para melhorar a quebra de linha dos <br/> */
+br {
+    display: none; /* Remove a quebra de linha padrão para usar flexbox gap */
+}
+
+/* Media Queries para responsividade */
+@media (max-width: 768px) {
+    #formBolao {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    #formBolao input[type="text"] {
+        width: calc(100% - 20px);
+    }
+
+    #mensagem {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    #formBolao {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    #formBolao button {
+        width: 100%; /* Botões ocupam largura total em telas pequenas */
+        padding: 12px;
+    }
+
+    #formBolao p:has(img) {
+        flex-direction: row; /* Mantém as bandeiras em linha, mas permite quebra */
+        gap: 8px;
+        padding: 8px;
+    }
+}
